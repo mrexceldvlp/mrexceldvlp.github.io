@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Testeur Stratégie Roulette Européenne</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+   <header class="app-header title-box">
+  <h1 class="title-colored">Corkscreight Tendanciel Simulateur</h1>
+
+</header>
+ 
+    <div class="app-container">
+        <!-- Zone 1 - Paramètres et Permanence -->
+        <div class="zone zone-left">
+            <div class="card">
+                <h3>Paramètres</h3>
+                <div class="form-group">
+                    <label class="form-label" for="unite-mise">Unité de mise (1-200)</label>
+                    <input type="number" id="unite-mise" class="form-control" min="1" max="200" value="1">
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="bankroll-initiale">Bankroll initiale</label>
+                    <input type="number" id="bankroll-initiale" class="form-control" value="1000">
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>Permanence</h3>
+                <div class="form-group">
+                    <label for="permanence-display">Numéros (séparés par espaces ou virgules)</label>
+<div id="permanence-display"></div>
+
+                    <textarea id="permanence-input" class="form-control permanence-textarea" placeholder="Ex: 25 26 13 27 14 9"></textarea>
+                     <div id="permanence-display" style="margin-top: 8px;"></div>
+                </div>
+                <div class="permanence-buttons">
+                    
+                   
+
+
+                    <div class="card">
+                <h3>Contrôles</h3>
+                <div class="controls-buttons">
+                    <button id="btn-reset" class="btn btn--secondary btn--full-width">Réinitialiser</button>
+                    <button id="btn-spin-by-spin" class="btn btn--primary btn--full-width">Spin par Spin</button>
+                    <button id="btn-auto-play" class="btn btn--primary btn--full-width">Auto Play</button>
+                    <button id="btn-invert" class="btn btn--secondary btn--small">Inversion</button>
+                    <button id="btn-clear" class="btn btn--danger btn--small">Clear</button>
+                     <button id="btn-toggle-permanence" class="btn btn--outline btn--small">Masquer la permanence</button>
+                </div>
+            </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Zone 2 - Table de Roulette et Historique -->
+        <div class="zone zone-center">
+            <div class="card">
+                <h3>Table de Roulette Européenne</h3>
+                <div class="roulette-table">
+                    <!-- Case 0 -->
+                    <div class="zero-section">
+                        <div class="number zero" data-number="0">0</div>
+                    </div>
+                    
+                    <!-- Grille principale avec étiquettes colonnes -->
+                    <div class="main-grid">
+                        <div class="numbers-and-columns">
+                            <div class="numbers-grid">
+                                <!-- Ligne 1 (haut): 3,6,9,12,15,18,21,24,27,30,33,36 -->
+                                <div class="number red" data-number="3">3</div>
+                                <div class="number black" data-number="6">6</div>
+                                <div class="number red" data-number="9">9</div>
+                                <div class="number red" data-number="12">12</div>
+                                <div class="number black" data-number="15">15</div>
+                                <div class="number red" data-number="18">18</div>
+                                <div class="number red" data-number="21">21</div>
+                                <div class="number black" data-number="24">24</div>
+                                <div class="number red" data-number="27">27</div>
+                                <div class="number red" data-number="30">30</div>
+                                <div class="number black" data-number="33">33</div>
+                                <div class="number red" data-number="36">36</div>
+                                
+                                <!-- Ligne 2 (milieu): 2,5,8,11,14,17,20,23,26,29,32,35 -->
+                                <div class="number black" data-number="2">2</div>
+                                <div class="number red" data-number="5">5</div>
+                                <div class="number black" data-number="8">8</div>
+                                <div class="number black" data-number="11">11</div>
+                                <div class="number red" data-number="14">14</div>
+                                <div class="number black" data-number="17">17</div>
+                                <div class="number red" data-number="20">20</div>
+                                <div class="number red" data-number="23">23</div>
+                                <div class="number black" data-number="26">26</div>
+                                <div class="number black" data-number="29">29</div>
+                                <div class="number red" data-number="32">32</div>
+                                <div class="number black" data-number="35">35</div>
+                                
+                                <!-- Ligne 3 (bas): 1,4,7,10,13,16,19,22,25,28,31,34 -->
+                                <div class="number red" data-number="1">1</div>
+                                <div class="number black" data-number="4">4</div>
+                                <div class="number red" data-number="7">7</div>
+                                <div class="number black" data-number="10">10</div>
+                                <div class="number black" data-number="13">13</div>
+                                <div class="number red" data-number="16">16</div>
+                                <div class="number red" data-number="19">19</div>
+                                <div class="number black" data-number="22">22</div>
+                                <div class="number red" data-number="25">25</div>
+                                <div class="number black" data-number="28">28</div>
+                                <div class="number black" data-number="31">31</div>
+                                <div class="number red" data-number="34">34</div>
+                            </div>
+                            
+                           
+                        </div>
+                        
+                        <!-- Cases de mises colonnes à droite -->
+                        <div class="columns-betting">
+                            <div class="column-bet" data-column="">C3</div>
+                            <div class="column-bet" data-column="">C2</div>
+                            <div class="column-bet" data-column="">C1</div>
+                        </div>
+                    </div>
+                    
+                    <!-- Douzaines -->
+                    <div class="dozens-section">
+                        <div class="dozen-bet" data-dozen="D1">D1 (1-12)</div>
+                        <div class="dozen-bet" data-dozen="D2">D2 (13-24)</div>
+                        <div class="dozen-bet" data-dozen="D3">D3 (25-36)</div>
+                    </div>
+                    
+                    <!-- Chances simples -->
+                    <div class="simple-chances">
+                        <div class="chance-bet rouge" data-chance="rouge">Rouge</div>
+                        <div class="chance-bet noir" data-chance="noir">Noir</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>Historique des Logs</h3>
+                <div id="logs-container" class="logs-container"></div>
+            </div>
+        </div>
+
+        <!-- Zone 3 - Statistiques et Contrôles -->
+        <div class="zone zone-right">
+            <div class="card">
+                <h3>Statistiques</h3>
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <span class="stat-label">Phase:</span>
+                        <span id="stat-phase" class="stat-value">-</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Bankroll:</span>
+                        <span id="stat-bankroll" class="stat-value">1000</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Bankroll Max:</span>
+                        <span id="stat-bankroll-max" class="stat-value">1000</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Bankroll Min:</span>
+                        <span id="stat-bankroll-min" class="stat-value">1000</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Palier actuel:</span>
+                        <span id="stat-palier" class="stat-value">0</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Palier max:</span>
+                        <span id="stat-palier-max" class="stat-value">0</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Mise unitaire:</span>
+                        <span id="stat-mise-unitaire" class="stat-value">1</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Mise pleins:</span>
+                        <span id="stat-mise-pleins" class="stat-value">0</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Mise couleur:</span>
+                        <span id="stat-mise-couleur" class="stat-value">0</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Douzaines tendance:</span>
+                        <span id="stat-douzaines-tendance" class="stat-value">-</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Douzaine principale:</span>
+                        <span id="stat-douzaine-principale" class="stat-value">-</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Numéro principal:</span>
+                        <span id="stat-numero-principal" class="stat-value">-</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Douzaine complémentaire:</span>
+                        <span id="stat-douzaine-complementaire" class="stat-value">-</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Couleur cible:</span>
+                        <span id="stat-couleur-cible" class="stat-value">-</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Colonne A:</span>
+                        <span id="stat-colonne-a" class="stat-value">-</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Colonne B:</span>
+                        <span id="stat-colonne-b" class="stat-value">-</span>
+                    </div>
+                </div>
+            </div>
+
+            
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
